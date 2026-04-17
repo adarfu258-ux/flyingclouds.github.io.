@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flying Clouds Group | Space Dashboard</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@900,700,500,300,400&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Satoshi', 'sans-serif'] },
+                    colors: {
+                        space: { 900: '#0a0a0c', 950: '#050505' },
+                        accent: '#a78bfa',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        [x-cloak] { display: none !important; }
+        body { background: #050505; color: #f1f5f9; overflow-x: hidden; }
+        .space-bg { position: fixed; inset: 0; background: radial-gradient(circle at top right, #1e1b4b 0%, #050505 100%); z-index: -2; }
+        
+        .shooting_star {
+            position: fixed; height: 2px; background: linear-gradient(-45deg, #a78bfa, rgba(0,0,0,0));
+            border-radius: 999px; filter: drop-shadow(0 0 6px #a78bfa);
+            animation: tail 3000ms ease-in-out infinite, shooting 3000ms ease-in-out infinite; z-index: -1;
+        }
+        @keyframes tail { 0%, 100% { width: 0; } 30% { width: 100px; } }
+        @keyframes shooting { 0% { transform: rotate(45deg) translateX(0); } 100% { transform: rotate(45deg) translateX(1200px); } }
+        
+        .glass { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .active-tab { background: rgba(167, 139, 250, 0.1); color: #a78bfa !important; border-color: #a78bfa !important; }
+        
+        .reveal { opacity: 0; transform: translateY(20px); transition: all 0.6s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body x-data="{ tab: 'home', mobileMenu: false, ownerLink: 'https://t.me/anaklowh' }">
+
+    <div class="space-bg"></div>
+    <div class="shooting_star" style="top: 15%; left: 10%"></div>
+    <div class="shooting_star" style="top: 45%; left: 30%; animation-delay: 2s"></div>
+
+    <header class="fixed w-full top-0 z-[60] glass border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+            <div class="flex items-center gap-3 cursor-pointer" @click="tab = 'home'">
+                <div class="w-10 h-10 bg-white rounded-xl flex items-center justify-center">
+                    <i class="fa-solid fa-cloud-bolt text-black"></i>
+                </div>
+                <span class="text-xl font-black tracking-tight text-white uppercase italic">Flying Clouds</span>
+            </div>
+
+            <nav class="hidden md:flex items-center gap-2 font-medium">
+                <button @click="tab = 'home'" :class="tab === 'home' ? 'active-tab' : ''" class="px-5 py-2 rounded-lg text-slate-300 hover:text-white border border-transparent transition">Beranda</button>
+                <button @click="tab = 'groups'" :class="tab === 'groups' ? 'active-tab' : ''" class="px-5 py-2 rounded-lg text-slate-300 hover:text-white border border-transparent transition">Daftar Grup</button>
+                <button @click="tab = 'store'" :class="tab === 'store' ? 'active-tab' : ''" class="px-5 py-2 rounded-lg text-slate-300 hover:text-white border border-transparent transition">Store</button>
+                <button @click="tab = 'owner'" :class="tab === 'owner' ? 'active-tab' : ''" class="px-5 py-2 rounded-lg text-slate-300 hover:text-white border border-transparent transition">Owner</button>
+            </nav>
+
+            <button @click="mobileMenu = !mobileMenu" class="md:hidden text-white"><i class="fa-solid fa-bars-staggered text-2xl"></i></button>
+        </div>
+        
+        <div x-show="mobileMenu" x-cloak class="md:hidden glass border-t border-white/10 p-6 flex flex-col gap-4 text-center">
+            <button @click="tab = 'home'; mobileMenu = false" class="text-white font-bold">Beranda</button>
+            <button @click="tab = 'groups'; mobileMenu = false" class="text-white font-bold">Daftar Grup</button>
+            <button @click="tab = 'store'; mobileMenu = false" class="text-white font-bold">Store</button>
+            <button @click="tab = 'owner'; mobileMenu = false" class="text-white font-bold">Owner</button>
+        </div>
+    </header>
+
+    <main class="pt-32 pb-20 px-6 min-h-screen">
+        
+        <div x-show="tab === 'home'" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-4" x-transition:enter-end="opacity-100 translate-y-0" class="max-w-6xl mx-auto">
+            
+            <div class="text-center mb-16">
+                <div class="inline-flex items-center px-4 py-1.5 rounded-full glass text-accent mb-6 border border-accent/20">
+                    <span class="text-[10px] font-black tracking-[0.2em] uppercase">Nebula Protocol Initialized</span>
+                </div>
+                <h1 class="text-5xl md:text-7xl font-black text-white mb-6 leading-tight italic uppercase tracking-tighter">Welcome to <br><span class="text-accent underline decoration-white/10">Flying Clouds.</span></h1>
+                <p class="text-lg text-slate-400 max-w-2xl mx-auto mb-10 leading-relaxed italic">Sistem manajemen terintegrasi untuk komunitas digital, infrastruktur server, dan layanan premium terbaik.</p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <button @click="tab = 'groups'" class="px-8 py-4 bg-white text-black font-black rounded-2xl hover:bg-accent transition transform hover:-translate-y-1">START EXPLORING</button>
+                    <button @click="tab = 'store'" class="px-8 py-4 glass text-white font-black rounded-2xl hover:bg-white/10 transition">VISIT STORE</button>
+                </div>
+            </div>
+
+            <div class="mb-10">
+                <h2 class="text-2xl font-black text-white italic uppercase tracking-tighter mb-6 flex items-center gap-3">
+                    <i class="fa-solid fa-database text-accent"></i> Core Analytics
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-10">
+                    <div class="glass p-6 rounded-2xl">
+                        <p class="text-slate-500 text-[10px] font-black uppercase mb-1 tracking-widest">Global Members</p>
+                        <h3 class="text-3xl font-black text-white italic">4,892</h3>
+                    </div>
+                    <div class="glass p-6 rounded-2xl">
+                        <p class="text-slate-500 text-[10px] font-black uppercase mb-1 tracking-widest">Groups Linked</p>
+                        <h3 class="text-3xl font-black text-white italic">04</h3>
+                    </div>
+                    <div class="glass p-6 rounded-2xl">
+                        <p class="text-slate-500 text-[10px] font-black uppercase mb-1 tracking-widest">Server Uptime</p>
+                        <h3 class="text-3xl font-black text-white italic text-emerald-400">99.9%</h3>
+                    </div>
+                    <div class="glass p-6 rounded-2xl">
+                        <p class="text-slate-500 text-[10px] font-black uppercase mb-1 tracking-widest">Active Store</p>
+                        <h3 class="text-3xl font-black text-white italic">LIVE</h3>
+                    </div>
+                </div>
+
+                <div class="glass rounded-[2rem] overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="text-[10px] font-black uppercase text-slate-500 border-b border-white/5 italic">
+                                    <th class="p-6">Group Identity</th>
+                                    <th class="p-6">Stability</th>
+                                    <th class="p-6 text-right">Operational Status</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-sm">
+                                <template x-for="item in [
+                                    {n: 'Aestronout', s: '95%', st: 'ACTIVE'},
+                                    {n: 'Naemond', s: '88%', st: 'ACTIVE'},
+                                    {n: 'The Black Devil', s: '76%', st: 'ACTIVE'},
+                                    {n: 'Nael\'s Area', s: '99%', st: 'ACTIVE'}
+                                ]">
+                                    <tr class="border-b border-white/5 hover:bg-white/[0.02] transition">
+                                        <td class="p-6 text-white font-bold italic" x-text="item.n"></td>
+                                        <td class="p-6">
+                                            <div class="w-24 bg-white/5 h-1.5 rounded-full overflow-hidden">
+                                                <div class="bg-accent h-full" :style="'width: ' + item.s"></div>
+                                            </div>
+                                        </td>
+                                        <td class="p-6 text-right text-emerald-400 font-mono text-xs" x-text="item.st"></td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div x-show="tab === 'groups'" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-4" x-transition:enter-end="opacity-100 translate-y-0" class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <template x-for="g in [
+                    {n: 'Aestronout', d: 'Cari teman dan pacar gratis.', link: 'https://t.me/+xcauD_gkF6MzOGM1', img: 'https://gangalink.vercel.app/i/zaixul50.jpg'},
+                    {n: 'Naemond', d: 'Area mutualan grup telegram.', link: 'https://t.me/naemondd', img: 'https://gangalink.vercel.app/i/flw3ycgo.jpg'},
+                    {n: 'The Black Devil', d: 'Grup santai untuk para gabut.', link: 'https://t.me/TheBblackkDevill', img: 'https://gangalink.vercel.app/i/urx3xtau.jpg'},
+                    {n: 'Nael\'s Area', d: 'Diskusi koding dan teknologi.', link: 'https://t.me/naelsarea', img: 'https://gangalink.vercel.app/i/1ifdvr4w.jpg'}
+                ]">
+                    <div class="glass p-5 rounded-[2rem] group hover:border-accent transition">
+                        <img :src="g.img" class="w-full h-48 object-cover rounded-2xl mb-6 grayscale group-hover:grayscale-0 transition duration-500 border border-white/5">
+                        <h4 class="text-xl font-bold text-white mb-2 uppercase italic" x-text="g.n"></h4>
+                        <p class="text-slate-400 text-sm mb-6 h-10" x-text="g.d"></p>
+                        <a :href="g.link" target="_blank" class="block w-full py-3 bg-white text-black text-center font-black rounded-xl hover:bg-accent transition italic uppercase">Join Group</a>
+                    </div>
+                </template>
+            </div>
+        </div>
+
+        <div x-show="tab === 'store'" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-4" x-transition:enter-end="opacity-100 translate-y-0" class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <template x-for="s in [
+                    {n: 'Suntik Sosmed', p: 'Start IDR 5K', i: 'fa-rocket', d: 'Followers, Likes, & Views Instant All Platform.'},
+                    {n: 'Premium Account', p: 'Start IDR 15K', i: 'fa-diamond', d: 'Netflix, Spotify, & Canva murah legal aman.'},
+                    {n: 'Custom Script', p: 'Custom Price', i: 'fa-code', d: 'Jasa pembuatan Bot & Website profesional.'}
+                ]">
+                    <div class="glass p-8 rounded-[3rem] text-center group hover:border-accent transition">
+                        <div class="w-20 h-20 bg-accent/10 rounded-3xl flex items-center justify-center text-accent mx-auto mb-8">
+                            <i :class="'fa-solid ' + s.i" class="text-3xl"></i>
+                        </div>
+                        <h4 class="text-2xl font-black text-white mb-2 italic" x-text="s.n"></h4>
+                        <p class="text-accent font-bold mb-4 tracking-widest uppercase text-sm" x-text="s.p"></p>
+                        <p class="text-slate-500 text-sm mb-8 leading-relaxed" x-text="s.d"></p>
+                        <a :href="ownerLink" target="_blank" class="block w-full py-4 bg-white text-black font-black rounded-2xl hover:bg-accent transition uppercase italic">Beli Sekarang</a>
+                    </div>
+                </template>
+            </div>
+        </div>
+
+        <div x-show="tab === 'owner'" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-4" x-transition:enter-end="opacity-100 translate-y-0" class="max-w-3xl mx-auto">
+            <div class="glass p-12 rounded-[3rem] text-center border-white/5 relative overflow-hidden">
+                <div class="absolute -top-10 -right-10 w-40 h-40 bg-accent/20 blur-3xl rounded-full"></div>
+                <div class="relative z-10">
+                    <div class="w-36 h-36 mx-auto mb-8 rounded-[2.5rem] overflow-hidden border-2 border-accent shadow-[0_0_30px_rgba(167,139,250,0.3)]">
+                        <img src="https://gangalink.vercel.app/i/1ifdvr4w.jpg" class="w-full h-full object-cover">
+                    </div>
+                    <h2 class="text-4xl font-black text-white mb-2 italic uppercase tracking-tighter">Mas Nael</h2>
+                    <p class="text-accent font-bold text-sm mb-6 tracking-[0.3em]">SYSTEM ARCHITECT</p>
+                    <p class="text-slate-400 mb-10 text-lg leading-relaxed italic">
+                        "Membangun infrastruktur digital dan komunitas yang solid. Silakan hubungi saya untuk kustomisasi layanan atau kerjasama bisnis."
+                    </p>
+                    <a :href="ownerLink" target="_blank" class="px-10 py-5 bg-[#24A1DE] text-white font-black rounded-2xl flex items-center justify-center gap-3 hover:scale-105 transition italic uppercase mx-auto w-fit">
+                        <i class="fa-brands fa-telegram text-2xl"></i> Telegram Owner
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="py-10 border-t border-white/5 text-center">
+        <p class="text-slate-600 text-[10px] font-black uppercase tracking-[0.5em]">
+            Flying Clouds Group &bull; Cosmic Infrastructure &bull; 2026
+        </p>
+    </footer>
+
+</body>
+</html>
